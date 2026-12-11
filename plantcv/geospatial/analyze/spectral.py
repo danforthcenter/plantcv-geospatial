@@ -34,7 +34,7 @@ def _convert_spectral(img, index, distance):
                                    wavelength_dict=wavelength_dict, samples=img.shape[1],
                                    lines=img.shape[0], interleave=None,
                                    wavelength_units="nm", array_type="datacube",
-                                   pseudo_rgb=img.thumb, filename=img.filename,
+                                   filename=img.filename,
                                    default_bands=img.default_wavelengths,
                                    metadata={"transform" : img.transform})
 
