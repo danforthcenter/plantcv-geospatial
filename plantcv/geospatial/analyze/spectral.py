@@ -25,6 +25,7 @@ def _convert_spectral(img, index, distance):
     """
     # First, convert GEO image to spectral object
     wavelength_dict = {i : idx for idx, i in enumerate(img.wavelengths)}
+    def_bands = [idx for idx, i in enumerate(img.wavelengths) if i in img.default_wavelengths]
 
     spectral_input = Spectral_data(array_data=img,
                                    max_wavelength=max(img.wavelengths),
@@ -34,8 +35,8 @@ def _convert_spectral(img, index, distance):
                                    wavelength_dict=wavelength_dict, samples=img.shape[1],
                                    lines=img.shape[0], interleave=None,
                                    wavelength_units="nm", array_type="datacube",
-                                   pseudo_rgb=img.thumb, filename=img.filename,
-                                   default_bands=img.default_wavelengths,
+                                   filename=img.filename,
+                                   default_bands=def_bands,
                                    metadata={"transform" : img.transform})
 
     # Calculate index using pcv.spectral_index
