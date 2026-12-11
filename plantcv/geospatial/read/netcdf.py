@@ -143,6 +143,10 @@ def netcdf(filename, cropto, output=False):
     aff_bounds = rasterio.transform.from_bounds(np.min(lon), np.min(lat), np.max(lon),
                                                 np.max(lat), lat.shape[1], lat.shape[0])
 
+    id_red = _find_closest_unsorted(array=np.array([float(i) for i in wavelengths]), target=670)
+    id_green = _find_closest_unsorted(array=np.array([float(i) for i in wavelengths]), target=540)
+    id_blue = _find_closest_unsorted(array=np.array([float(i) for i in wavelengths]), target=480)
+
     height, width, depth = cropped.shape
     # Metadata
     metadata = {"driver": "GTiff", "height": height, "width": width,
@@ -160,7 +164,7 @@ def netcdf(filename, cropto, output=False):
                                    lines=int(height), interleave=None,
                                    wavelength_units="nm", array_type="datacube",
                                    filename=filename,
-                                   default_bands=[480, 540, 670],
+                                   default_bands=[id_blue, id_green, id_red],
                                    metadata=metadata)
 
     # Output to geotif if requested
