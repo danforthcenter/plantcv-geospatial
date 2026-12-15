@@ -1,15 +1,15 @@
 [build-system]
-requires = ["setuptools >= 64.0", "setuptools_scm>=8"]
+requires = ["setuptools >= 77.0.0","setuptools_scm>=8"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["plantcv.geospatial"]
+include = ["plantcv.geospatial*"]
 
 [project]
 name = "plantcv-geospatial"
 dynamic = ["version"]
 dependencies = [
-    "plantcv==5.0.0rc2",
+    "plantcv==5.0.0rc3",
     "matplotlib",
     "rasterio",
     "affine < 3",
@@ -21,7 +21,7 @@ dependencies = [
     "rasterstats",
     "joblib",
     "netCDF4",
-    "altair < 6",
+    "altair",
     "dill",
     "PySide6"
 ]
@@ -31,11 +31,11 @@ authors = [
 ]
 description = "PlantCV Geospatial add-on package"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MPL-2.0"
+license-files = ["LICENSE"]
 keywords = ["plantcv", "geospatial", "image analysis"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
     "Intended Audience :: Science/Research",
 ]
 
