@@ -143,19 +143,9 @@ def netcdf(filename, cropto, output=False):
     aff_bounds = rasterio.transform.from_bounds(np.min(lon), np.min(lat), np.max(lon),
                                                 np.max(lat), lat.shape[1], lat.shape[0])
 
-    # Make the pseudo_rgb
     id_red = _find_closest_unsorted(array=np.array([float(i) for i in wavelengths]), target=670)
     id_green = _find_closest_unsorted(array=np.array([float(i) for i in wavelengths]), target=540)
     id_blue = _find_closest_unsorted(array=np.array([float(i) for i in wavelengths]), target=480)
-    # Stack bands together, BGR since plot_image will convert BGR2RGB automatically
-    pseudo_rgb = cv2.merge((cropped[:, :, [id_blue]],
-                            cropped[:, :, [id_green]],
-                            cropped[:, :, [id_red]]))
-    # here we could normalize to [0, 255] if data is not already uint8.
-    # If it is uint8 then it should good already.
-    # I do not know that netcdf data comes in anything else since I could not find more
-    # examples of netcdf files that worked locally. This would be the
-    # same stuff as line 169 of read_geotif
 
     height, width, depth = cropped.shape
     # Metadata
@@ -173,8 +163,8 @@ def netcdf(filename, cropto, output=False):
                                    wavelength_dict=wavelengths, samples=int(width),
                                    lines=int(height), interleave=None,
                                    wavelength_units="nm", array_type="datacube",
-                                   pseudo_rgb=pseudo_rgb, filename=filename,
-                                   default_bands=[480, 540, 670],
+                                   filename=filename,
+                                   default_bands=[id_blue, id_green, id_red],
                                    metadata=metadata)
 
     # Output to geotif if requested
@@ -188,5 +178,5 @@ def netcdf(filename, cropto, output=False):
     spectral_array.metadata["latitude"] = lat
     spectral_array.metadata["longitude"] = lon
 
-    _debug(visual=pseudo_rgb, filename=os.path.join(params.debug_outdir, f"{params.device}_pseudo_rgb.png"))
+    _debug(visual=spectral_array.pseudo_rgb(), filename=os.path.join(params.debug_outdir, f"{params.device}_pseudo_rgb.png"))
     return spectral_array
